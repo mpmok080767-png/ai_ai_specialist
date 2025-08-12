@@ -1,0 +1,13 @@
+(function (w, d, s, l, u) {
+  if (!u) {
+    return;
+  }
+  w[l] = w[l] || [];
+  w[l].push({ 'mtm.start': new Date().getTime(), event: 'mtm.js' });
+  var f = d.getElementsByTagName(s)[0],
+      j = d.createElement(s),
+      dl = l != 'dataLayer' ? '?l=' + l : '';
+  j.async = true;
+  j.src = 'https://tag.a.mts.ru/container/' + u + '/tag.js' + dl;
+  f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer');

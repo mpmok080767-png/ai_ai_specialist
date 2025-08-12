@@ -1,0 +1,123 @@
+(function () {
+    if (!window.WEBINAR_CONFIG) {
+        window.WEBINAR_CONFIG = {};
+    }
+
+    window.WEBINAR_CONFIG.ENV = 'production';
+
+    window.WEBINAR_CONFIG.DEFAULT_HOSTS = [
+        'my.mts-link.ru', 
+        'events.webinar.ru'
+    ];
+
+    var isChromeExtension = new RegExp('chrome-extension://').test(window.location.origin);
+    var host;
+
+    if (isChromeExtension) {
+        host = window.WEBINAR_CONFIG.CURRENT_DEFAULT_HOST = window.WEBINAR_CONFIG.DEFAULT_HOSTS[0]
+    } else {
+        var defaultHosts = window.WEBINAR_CONFIG.DEFAULT_HOSTS;
+        var currentDefaultHost;
+
+        for (var i = 0; i < defaultHosts.length; i++) {
+            var h = defaultHosts[i];
+            var regex = new RegExp('\\.' + h.replace(/^[^.]+\./, '').replace(/\./g, '\\.') + '$');
+
+            if (regex.test(window.location.host || defaultHosts[0])) {
+                currentDefaultHost = h;
+                break;
+            }
+        }
+
+        window.WEBINAR_CONFIG.CURRENT_DEFAULT_HOST = currentDefaultHost;
+
+        host = window.WEBINAR_CONFIG.CURRENT_DEFAULT_HOST || window.location.host;
+    }
+
+    window.WEBINAR_CONFIG.MAIN_HOST = window.WEBINAR_CONFIG.CURRENT_DEFAULT_HOST || window.WEBINAR_CONFIG.DEFAULT_HOSTS[0];
+
+    window.WEBINAR_CONFIG.ORGANIZATIONS_MAIN_DOMAIN = window.WEBINAR_CONFIG.DEFAULT_HOSTS[0].replace(/^[^.]+\./, '');
+    window.WEBINAR_CONFIG.ORGANIZATIONS_ALTERNATIVE_DOMAIN = (window.WEBINAR_CONFIG.DEFAULT_HOSTS[1] || window.WEBINAR_CONFIG.DEFAULT_HOSTS[0]).replace(/^[^.]+\./, '');
+
+    window.WEBINAR_CONFIG.API_URL = 'https://' + host + '/api';
+
+    window.WEBINAR_CONFIG.PUBLIC_PATH = 'https://static.webinar.ru' ? 'https://static.webinar.ru/' : '';
+
+    window.WEBINAR_CONFIG.API_LIGHT_URL = 'https://' + host + '/api/light';
+
+    window.WEBINAR_CONFIG.UPLOAD_URL = 'https://events-storage.webinar.ru/api-storage';
+
+    window.WEBINAR_CONFIG.USER_CONTENT_HOST = 'events-usercontent.webinar.ru/api-storage';
+    window.WEBINAR_CONFIG.HLS_FILES_URL = 'events-delivery-files.webinar.ru/streamer';
+    window.WEBINAR_CONFIG.HLS_RECORDS_URL = 'events-delivery-records.webinar.ru/streamer';
+
+    window.WEBINAR_CONFIG.ACTIVE_SPEAKER_MEDIA_SERVER = 'live-edge-11.webinar.ru';
+
+    window.WEBINAR_CONFIG.WEBRTC_TEST_HOSTS = [
+        'live-webrtc-sd.webinar.ru', 
+        'live-webrtc-m9.webinar.ru'
+    ];
+
+    window.WEBINAR_CONFIG.MOBILE_API_HOST = 'mobile-api.webinar.ru';
+    window.WEBINAR_CONFIG.DESKTOP_MAIN_HOST = window.WEBINAR_CONFIG.DEFAULT_HOSTS[1] || window.WEBINAR_CONFIG.DEFAULT_HOSTS[0];
+    window.WEBINAR_CONFIG.CHATS_ORIGIN = 'https://my.mts-link.ru';
+
+    window.WEBINAR_CONFIG.MIXPANEL_USER_PREFIX = '';
+    window.WEBINAR_CONFIG.MIXPANEL_CUSTOM_API_HOST = 'https://mixpanel.mts-link.ru';
+
+    // Dear security researchers, these aren't the droids you're looking for, these are public tokens
+    window.WEBINAR_CONFIG.CARROT_QUEST_TOKEN = '59222-1468e207e2bfebf6a5d34c829b';
+    window.WEBINAR_CONFIG.MIXPANEL_TOKEN = '0ff52acccc4445cd1afa75416a39d7de';
+
+    window.WEBINAR_CONFIG.SENTRY_DSN = 'https://1cf6ac943cf1d14d8d01af31be20c4ac@sentry.webinar.ru/3';
+
+    window.WEBINAR_CONFIG.MIRO_CLIENT_ID = '3074457347855247773';
+    window.WEBINAR_CONFIG.LINK_BOARDS_SDK_HOST = 'https://doski.mts-link.ru';
+    window.WEBINAR_CONFIG.JESPO_CLIENT_ID = 'e9d2c932-15d2-4612-bae7-40b63fa609c1';
+    window.WEBINAR_CONFIG.DADATA_TOKEN = 'f6a01dd8fee1a294cf261a6c26bf8d4b9d9cb406';
+    window.WEBINAR_CONFIG.GOOGLE_MAPS_TOKEN = 'AIzaSyAyn9JrBYYvl46A5DSkFkRS5K3zmHOcjsQ';
+
+    window.WEBINAR_CONFIG.OAUTH_VK_APP_ID = '5005271';
+    window.WEBINAR_CONFIG.OAUTH_VK_APP_VERSION = '5.37';
+    window.WEBINAR_CONFIG.OAUTH_FACEBOOK_APP_ID = '555590477912885';
+    window.WEBINAR_CONFIG.OAUTH_GOOGLE_APP_ID =
+        '653382174751-f1f9sbgej6fkvj499oeee0jci5455g92.apps.googleusercontent.com';
+
+    window.WEBINAR_CONFIG.CHATS_APP_URL = 'https://prod-gw-chat.mts-link.ru/Account/auth';
+
+    window.WEBINAR_CONFIG.YANDEX_COUNTER_ID = '38578180';
+    window.WEBINAR_CONFIG.MTS_COUNTER_ID = '99220607-1892-46d6-9921-da985e9fa750';
+    window.WEBINAR_CONFIG.CHATS_HOST = 'my.mts-link.ru/chats';
+
+    window.WEBINAR_CONFIG.ONBOARDING_PRESENTATION_URI =
+        '//' + window.WEBINAR_CONFIG.MAIN_HOST + '/images/onboarding_presentation/onboarding_presentation.pdf';
+
+    window.WEBINAR_CONFIG.PROCTOR_EDU_SERVER_URL = 'https://gki.proctoring.online';
+
+    window.WEBINAR_CONFIG.DESKTOP_APP_HOST = 'https://apps.webinar.ru/desktop/latest';
+    window.WEBINAR_CONFIG.DESKTOP_APP_FILE_NAME = 'mts-link-desktop';
+    window.WEBINAR_CONFIG.DESKTOP_APP_LAUNCHER_FILE_NAME = 'applauncher';
+    window.WEBINAR_CONFIG.DESKTOP_UPDATE_VERSION_TO = '';
+    window.WEBINAR_CONFIG.DESKTOP_APP_LINUX_URL = 'https://help.mts-link.ru/ru/articles/8610818-установка-приложения-для-linux';
+    window.WEBINAR_CONFIG.DESKTOP_APP_MEETINGS_SENTRY_DSN = 'https://c9e1d114d5b15a08844492e79caf421e@sentry.webinar.ru/20';
+    window.WEBINAR_CONFIG.CHAT_URL = 'https://prod-gw-chat.mts-link.ru/Account/auth';
+    window.WEBINAR_CONFIG.BOARD_URL = 'https://my.mts-link.ru/boards';
+    window.WEBINAR_CONFIG.COURSE_URL = 'https://my.mts-link.ru/courses';
+    window.WEBINAR_CONFIG.FORM_URL = 'https://my.mts-link.ru/forms';
+    window.WEBINAR_CONFIG.LINKBOT_URL = 'https://my.mts-link.ru/ai';
+
+    window.WEBINAR_CONFIG.DESKTOP_CHATS_HOST = 'https://apps.webinar.ru/weteams';
+    window.WEBINAR_CONFIG.DESKTOP_CHATS_FILE_NAME = 'linkchats-desktop';
+    window.WEBINAR_CONFIG.DESKTOP_CHATS_LINUX_URL = 'https://help.mts-link.ru/article/20030';
+
+    window.WEBINAR_CONFIG.LINK_FORM_PICKER = 'https://my.mts-link.ru/forms/select';
+
+    window.WEBINAR_CONFIG.MEDIA_TELEMETRY_KEY = 'gDjB9Gt5OaHmBU7e';
+
+    window.WEBINAR_CONFIG.GOOGLE_PICKER_API_KEY = 'AIzaSyDaPXP8EKFScF0V0qPS-9U2YYDJ7DyTxWk';
+    window.WEBINAR_CONFIG.GOOGLE_PICKER_CLIENT_ID = '949863482088-51boruhstqiukadd5hjchspheu6pkicn.apps.googleusercontent.com';
+    window.WEBINAR_CONFIG.GOOGLE_PICKER_APP_ID = '949863482088';
+    window.WEBINAR_CONFIG.EFFECTS_CUSTOMER_ID = 'd38ba3ba73e3b7d017c7c0e69e9de01b3e50ac23';
+
+    window.configLoadedTimestampInMs = Date.now();
+})();
